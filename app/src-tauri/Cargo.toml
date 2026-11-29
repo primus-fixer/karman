@@ -17,12 +17,12 @@ tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 karman-core = { path = "../../crates/karman-core" }
-# Общий модуль kit 0.11.0: ключ базы в хранилище системы, PIN-код и вход
+# Общий модуль kit 0.13.0: ключ базы в хранилище системы, PIN-код и вход, обмен, значок в трее
 # (https://github.com/primus-fixer/kit). Ссылка — на коммит версии; когда у kit появится метка
-# v0.11.0, `rev` заменяется на `tag = "v0.11.0"`.
-kit-core = { git = "https://github.com/primus-fixer/kit", rev = "c676e4a7674b71758668329760be7f4365502c76" }
-kit-secure = { git = "https://github.com/primus-fixer/kit", rev = "c676e4a7674b71758668329760be7f4365502c76" }
-kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "c676e4a7674b71758668329760be7f4365502c76" }
+# v0.13.0, `rev` заменяется на `tag = "v0.13.0"`.
+kit-core = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
+kit-secure = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
+kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
 getrandom = "0.3"
 base64 = "0.22"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
@@ -36,9 +36,11 @@ tauri-plugin-opener = "2"
 tauri-plugin-barcode-scanner = "2"
 tauri-plugin-biometric = "2"
 
-# Выбор папки для резервных копий — окно системы (только на компьютере).
+# Выбор папки для резервных копий — окно системы (только на компьютере). Значок в трее и автозапуск —
+# из kit (признак `tray`): им пользуется режим «уведомлением Windows».
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-dialog = "2"
+kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab", features = ["tray"] }
 
 # Напоминания уведомлением Windows: «Карман» запускается с системой и живёт в трее;
 # второй запуск открывает уже работающий.

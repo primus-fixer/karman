@@ -793,7 +793,7 @@ pub fn run() {
     {
         builder = builder
             .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| notify::show_main(app)))
-            .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec!["--hidden"])));
+            .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec![kit_tauri::tray::HIDDEN])));
     }
     #[cfg(mobile)]
     {
@@ -857,7 +857,8 @@ pub fn run() {
                 #[cfg(windows)]
                 notify::tray(app.handle())?;
                 // Запуск вместе с Windows — сразу в трей, без окна.
-                if std::env::args().any(|a| a == "--hidden") {
+                #[cfg(desktop)]
+                if kit_tauri::tray::started_hidden() {
                     if let Some(w) = app.get_webview_window("main") {
                         let _ = w.hide();
                     }
