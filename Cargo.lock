@@ -2125,7 +2125,7 @@ dependencies = [
 
 [[package]]
 name = "karman-app"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "base64 0.22.1",
  "getrandom 0.3.4",
@@ -2152,7 +2152,7 @@ dependencies = [
 
 [[package]]
 name = "karman-cloud"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "base64 0.22.1",
  "karman-core",
@@ -2165,7 +2165,7 @@ dependencies = [
 
 [[package]]
 name = "karman-core"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -2196,8 +2196,8 @@ dependencies = [
 
 [[package]]
 name = "kit-cloud"
-version = "0.11.0"
-source = "git+https://github.com/primus-fixer/kit?rev=c676e4a7674b71758668329760be7f4365502c76#c676e4a7674b71758668329760be7f4365502c76"
+version = "0.13.0"
+source = "git+https://github.com/primus-fixer/kit?rev=8dc81b18af5a3f5f4522140312af0bfef1b16cab#8dc81b18af5a3f5f4522140312af0bfef1b16cab"
 dependencies = [
  "base64 0.22.1",
  "kit-core",
@@ -2208,8 +2208,8 @@ dependencies = [
 
 [[package]]
 name = "kit-core"
-version = "0.11.0"
-source = "git+https://github.com/primus-fixer/kit?rev=c676e4a7674b71758668329760be7f4365502c76#c676e4a7674b71758668329760be7f4365502c76"
+version = "0.13.0"
+source = "git+https://github.com/primus-fixer/kit?rev=8dc81b18af5a3f5f4522140312af0bfef1b16cab#8dc81b18af5a3f5f4522140312af0bfef1b16cab"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -2228,8 +2228,8 @@ dependencies = [
 
 [[package]]
 name = "kit-secure"
-version = "0.11.0"
-source = "git+https://github.com/primus-fixer/kit?rev=c676e4a7674b71758668329760be7f4365502c76#c676e4a7674b71758668329760be7f4365502c76"
+version = "0.13.0"
+source = "git+https://github.com/primus-fixer/kit?rev=8dc81b18af5a3f5f4522140312af0bfef1b16cab#8dc81b18af5a3f5f4522140312af0bfef1b16cab"
 dependencies = [
  "jni",
  "ndk-context",
@@ -2240,8 +2240,8 @@ dependencies = [
 
 [[package]]
 name = "kit-tauri"
-version = "0.11.0"
-source = "git+https://github.com/primus-fixer/kit?rev=c676e4a7674b71758668329760be7f4365502c76#c676e4a7674b71758668329760be7f4365502c76"
+version = "0.13.0"
+source = "git+https://github.com/primus-fixer/kit?rev=8dc81b18af5a3f5f4522140312af0bfef1b16cab#8dc81b18af5a3f5f4522140312af0bfef1b16cab"
 dependencies = [
  "base64 0.22.1",
  "if-addrs",
@@ -2252,6 +2252,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tauri",
+ "tauri-plugin-autostart",
  "tauri-plugin-biometric",
  "tauri-plugin-opener",
 ]

@@ -4,7 +4,7 @@
 //!   сохраняются после перезагрузки. Перепланируются, когда меняются платежи или долги.
 //! - **Компьютер**: по настройке. «При открытии» (по умолчанию) — напоминает само приложение.
 //!   «Уведомлением Windows» — «Карман» запускается вместе с Windows, работает в трее и раз
-//!   в минуту проверяет, не пора ли напомнить.
+//!   в минуту проверяет, не пора ли напомнить. Значок в трее и автозапуск — из kit (`kit_tauri::tray`).
 //!
 //! В тексте только название, без сумм: уведомление видно на заблокированном экране.
 
@@ -317,17 +317,14 @@ pub fn remind_desktop(app: AppHandle, state: State<AppState>, mode: String) -> R
     Ok(mode.into())
 }
 
-/// Автозапуск и значок в трее для режима «уведомлением Windows».
+/// Автозапуск и значок в трее для режима «уведомлением Windows» — из kit (`kit_tauri::tray`).
 #[cfg(windows)]
 pub fn apply_desktop_mode(app: &AppHandle, on: bool) -> Res<()> {
-    use tauri_plugin_autostart::ManagerExt;
-    let auto = app.autolaunch();
+    kit_tauri::tray::set_autostart(app, on)?;
     if on {
-        auto.enable().map_err(|e| format!("не получилось включить автозапуск: {e}"))?;
         tray(app)?;
     } else {
-        let _ = auto.disable();
-        let _ = app.remove_tray_by_id("karman");
+        kit_tauri::tray::remove(app, TRAY_ID);
     }
     Ok(())
 }
@@ -337,34 +334,15 @@ pub fn apply_desktop_mode(_app: &AppHandle, _on: bool) -> Res<()> {
     Ok(())
 }
 
-/// Значок в трее: щелчок открывает «Карман», в меню — «Открыть» и «Выход».
+/// Номер значка «Кармана» в трее.
+#[cfg(windows)]
+const TRAY_ID: &str = "karman";
+
+/// Значок в трее: щелчок открывает «Карман», в меню — «Открыть» и «Выход» (kit: `kit_tauri::tray`).
 #[cfg(windows)]
 pub fn tray(app: &AppHandle) -> Res<()> {
-    use tauri::menu::{Menu, MenuItem};
-    use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-    if app.tray_by_id("karman").is_some() {
-        return Ok(());
-    }
-    let open = MenuItem::with_id(app, "open", "Открыть «Карман»", true, None::<&str>).map_err(err)?;
-    let quit = MenuItem::with_id(app, "quit", "Выход", true, None::<&str>).map_err(err)?;
-    let menu = Menu::with_items(app, &[&open, &quit]).map_err(err)?;
-    let mut b = TrayIconBuilder::with_id("karman").tooltip("Карман").menu(&menu).show_menu_on_left_click(false);
-    if let Some(icon) = app.default_window_icon() {
-        b = b.icon(icon.clone());
-    }
-    b.on_menu_event(|app, e| match e.id.as_ref() {
-        "open" => show_main(app),
-        "quit" => app.exit(0),
-        _ => {}
-    })
-    .on_tray_icon_event(|tray, e| {
-        if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
-            show_main(tray.app_handle());
-        }
-    })
-    .build(app)
-    .map_err(err)?;
-    Ok(())
+    let tray = kit_tauri::tray::Tray { id: TRAY_ID, tooltip: "Карман", open: "Открыть «Карман»", items: &[], quit: "Выход" };
+    kit_tauri::tray::show(app, &tray, |_, _| {})
 }
 
 /// Показать окно «Кармана» (из трея или при повторном запуске). Только на компьютере:
@@ -372,11 +350,7 @@ pub fn tray(app: &AppHandle) -> Res<()> {
 #[cfg(desktop)]
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn show_main(app: &AppHandle) {
-    if let Some(w) = app.get_webview_window("main") {
-        let _ = w.unminimize();
-        let _ = w.show();
-        let _ = w.set_focus();
-    }
+    kit_tauri::tray::show_main(app);
 }
 
 #[cfg(test)]
