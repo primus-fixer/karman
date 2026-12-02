@@ -5,7 +5,7 @@ import { aiOn, loadAi, useAi } from './aiState';
 import ChatSheet from './screens/Chat';
 import { rub } from './format';
 import { applyCats, dueText } from './logic';
-import { applyTheme, bioLabel, LockScreen, PinFlow, store, stored, type LockNames, type PinMode, type ThemeMode } from '@primus-fixer/kit/ui';
+import { applyTheme, bioLabel, LockScreen, PinFlow, UpdateNotice, store, stored, type LockNames, type PinMode, type ThemeMode } from '@primus-fixer/kit/ui';
 import { attachFile, pickFiles } from './media';
 import Feed from './screens/Feed';
 import Finance, { type FinanceActions, type FinView } from './screens/Finance';
@@ -702,6 +702,8 @@ export default function App() {
           {entryEl}
         </>
       )}
+      {/* «Доступна версия X — Обновить»: проверка при запуске и раз в 6 часов. */}
+      {!locked && <UpdateNotice api={api} />}
       {toast && (
         <div key={toast.key} className={toast.undo ? 'toast with-action' : 'toast'} role="status">
           <span>{toast.text}</span>
