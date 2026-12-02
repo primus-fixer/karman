@@ -584,14 +584,15 @@ struct DeviceInfo {
 }
 
 #[tauri::command]
-fn device_info(state: State<AppState>) -> Res<DeviceInfo> {
+fn device_info(app: AppHandle, state: State<AppState>) -> Res<DeviceInfo> {
     let st = state.store()?;
     Ok(DeviceInfo {
         id: state.me.id.clone(),
         name: state.me.name.clone(),
         os: std::env::consts::OS.into(),
         arch: std::env::consts::ARCH.into(),
-        version: env!("CARGO_PKG_VERSION").into(),
+        // Версия сборки (номер по числу коммитов) — та же, что в «Обновлениях».
+        version: app.package_info().version.to_string(),
         data_dir: state.data_dir.display().to_string(),
         encrypted: !is_plaintext_sqlite(&state.db_path).unwrap_or(true),
         cipher: st.cipher_version().map_err(err)?,
@@ -808,6 +809,8 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         // Страница входа в облако — в браузере системы (вызывается из ядра, экрану права не нужны).
         .plugin(tauri_plugin_opener::init())
+        // Обновления из выпусков на GitHub: на компьютере — плагин обновлений Tauri, на Android — установка APK.
+        .plugin(tauri_plugin_kit_update::init())
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;

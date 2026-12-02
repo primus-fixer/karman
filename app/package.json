@@ -11,7 +11,7 @@
   "dependencies": {
     "@fontsource/geologica": "^5.3.0",
     "@fontsource/golos-text": "^5.3.0",
-    "@primus-fixer/kit": "github:primus-fixer/kit#8dc81b18af5a3f5f4522140312af0bfef1b16cab",
+    "@primus-fixer/kit": "github:primus-fixer/kit#a54cc75199a9f9ee685508784fb78c4a367cde82",
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-barcode-scanner": "^2.5.3",
     "react": "^19.3.1",

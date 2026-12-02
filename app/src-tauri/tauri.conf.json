@@ -49,5 +49,14 @@
         "displayLanguageSelector": false
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc3RkZDNjE5NUIwQTlGNzQKUldSMG53cGJHY2IvZC9RY0ZkZEd1ZXJSK2RiQzJzWG5mc3Z0R2pCUnh3UHlod1Zzdmh1YWdoODcK",
+      "endpoints": [
+        "https://github.com/primus-fixer/karman/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true
+    }
   }
 }
