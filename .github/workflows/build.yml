@@ -23,15 +23,15 @@ concurrency:
 jobs:
   # Установщик для Windows и APK для Android собирают общие сценарии kit (https://github.com/primus-fixer/kit).
   windows:
-    uses: primus-fixer/kit/.github/workflows/windows.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
+    uses: primus-fixer/kit/.github/workflows/windows.yml@83cd6725a30e875606f172057932adc7b6cc62a9 # kit 0.14.2
     with:
       mcp-tool: add_operation
   android:
-    uses: primus-fixer/kit/.github/workflows/android.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
+    uses: primus-fixer/kit/.github/workflows/android.yml@83cd6725a30e875606f172057932adc7b6cc62a9 # kit 0.14.2
     with:
       title: Карман
       key-alias: karman
-      kit-ref: a54cc75199a9f9ee685508784fb78c4a367cde82
+      kit-ref: 83cd6725a30e875606f172057932adc7b6cc62a9
     secrets:
       ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -44,7 +44,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    uses: primus-fixer/kit/.github/workflows/release.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
+    uses: primus-fixer/kit/.github/workflows/release.yml@83cd6725a30e875606f172057932adc7b6cc62a9 # kit 0.14.2
     secrets:
       TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
