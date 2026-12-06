@@ -17,12 +17,14 @@ tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 karman-core = { path = "../../crates/karman-core" }
-# Общий модуль kit 0.13.0: ключ базы в хранилище системы, PIN-код и вход, обмен, значок в трее
+# Общий модуль kit 0.14.0: ключ базы в хранилище системы, PIN-код и вход, обмен, значок в трее, обновления
 # (https://github.com/primus-fixer/kit). Ссылка — на коммит версии; когда у kit появится метка
-# v0.13.0, `rev` заменяется на `tag = "v0.13.0"`.
-kit-core = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
-kit-secure = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
-kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab" }
+# v0.14.0, `rev` заменяется на `tag = "v0.14.0"`.
+kit-core = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82" }
+kit-secure = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82" }
+kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82" }
+# Обновления: новая версия из выпусков на GitHub — «Доступна версия X — Обновить».
+tauri-plugin-kit-update = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82" }
 getrandom = "0.3"
 base64 = "0.22"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
@@ -40,7 +42,7 @@ tauri-plugin-biometric = "2"
 # из kit (признак `tray`): им пользуется режим «уведомлением Windows».
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-dialog = "2"
-kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab", features = ["tray"] }
+kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82", features = ["tray"] }
 
 # Напоминания уведомлением Windows: «Карман» запускается с системой и живёт в трее;
 # второй запуск открывает уже работающий.

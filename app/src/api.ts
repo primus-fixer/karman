@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import { lockCommands } from '@primus-fixer/kit/ui';
+import { lockCommands, updateCommands } from '@primus-fixer/kit/ui';
 import { todayIso } from './format';
 
 // Типы повторяют ответы ядра (karman-core, serde).
@@ -360,6 +360,8 @@ export const api = {
   remindDesktop: (mode: 'open' | 'windows') => invoke<string>('remind_desktop', { mode }),
   // Вход: lockStatus, pinUnlock, pinSet, pinOff, bioUnlock, bioSet, pinRecover, lockNow, appVisible.
   ...lockCommands(),
+  // Обновления из выпусков на GitHub — плагин kit-update.
+  ...updateCommands(),
   backupStatus: () => invoke<BackupStatus>('backup_status'),
   backupPassword: (password: string) => invoke<BackupStatus>('backup_password', { password }),
   backupEvery: (every: BackupStatus['every']) => invoke<BackupStatus>('backup_every', { every }),

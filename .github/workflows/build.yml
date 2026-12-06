@@ -2,7 +2,8 @@ name: Сборки
 
 # Установщик и APK собираются после слияния в main и по кнопке (Actions → Сборки → Run workflow,
 # на любой ветке), а не на каждый push: сборки под Windows и Android тратят больше всего минут
-# GitHub Actions. Правка только описаний сборку не запускает.
+# GitHub Actions. Правка только описаний сборку не запускает. Сборка из main выходит выпуском на GitHub —
+# по нему «Карман» предлагает обновиться («Доступна версия X — Обновить»).
 on:
   push:
     branches: [main]
@@ -11,7 +12,7 @@ on:
       - '**/*.md'
   workflow_dispatch:
 
-# Сборкам токен GitHub нужен только для чтения кода.
+# Сборкам токен GitHub нужен только для чтения кода; выпуску — ещё и запись (свои права ниже).
 permissions:
   contents: read
 
@@ -22,17 +23,28 @@ concurrency:
 jobs:
   # Установщик для Windows и APK для Android собирают общие сценарии kit (https://github.com/primus-fixer/kit).
   windows:
-    uses: primus-fixer/kit/.github/workflows/windows.yml@e7ad1be0130da74f55323d742bd5770ac0e94e6e # kit 0.2.0
+    uses: primus-fixer/kit/.github/workflows/windows.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
     with:
       mcp-tool: add_operation
   android:
-    uses: primus-fixer/kit/.github/workflows/android.yml@e7ad1be0130da74f55323d742bd5770ac0e94e6e # kit 0.2.0
+    uses: primus-fixer/kit/.github/workflows/android.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
     with:
       title: Карман
       key-alias: karman
-      kit-ref: e7ad1be0130da74f55323d742bd5770ac0e94e6e
+      kit-ref: a54cc75199a9f9ee685508784fb78c4a367cde82
     secrets:
       ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       # Псевдоним ключа: karman, если не задан этим секретом.
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+  # Выпуск на GitHub: установщики, APK и latest.json. Установщики для Windows подписывает ключ обновлений
+  # (секреты ниже) — без подписи на компьютере обновление ставится только установщиком вручную.
+  release:
+    needs: [windows, android]
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: primus-fixer/kit/.github/workflows/release.yml@a54cc75199a9f9ee685508784fb78c4a367cde82 # kit 0.14.0
+    secrets:
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}

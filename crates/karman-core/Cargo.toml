@@ -21,7 +21,7 @@ blake2 = "0.10"
 miniz_oxide = "0.8"
 # Общий модуль kit: протокол коннектора для Claude, формат резервной копии, протокол синхронизации,
 # связь по Wi-Fi, облако (https://github.com/primus-fixer/kit).
-kit-core = { git = "https://github.com/primus-fixer/kit", rev = "8dc81b18af5a3f5f4522140312af0bfef1b16cab", features = ["db"] }
+kit-core = { git = "https://github.com/primus-fixer/kit", rev = "a54cc75199a9f9ee685508784fb78c4a367cde82", features = ["db"] }
 
 [dev-dependencies]
 tempfile = "3"

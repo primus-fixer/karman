@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, message, type Account, type AccountView, type Check, type DeviceInfo, type LockStatus, type RemindStatus, type Snapshot } from '../api';
-import { Row, SCHEMES, type PinMode, type ThemeMode } from '@primus-fixer/kit/ui';
+import { Row, SCHEMES, UpdateSection, type PinMode, type ThemeMode } from '@primus-fixer/kit/ui';
 import { SIGN, amountText, dMon, parseAmount, rateText as fxText, rub } from '../format';
 import { Checks, Cut, ErrorText, Icon, Seg } from '../ui';
 import AiSection from './Ai';
@@ -636,6 +636,8 @@ export default function Settings({
           <p className="small muted">Загружаю…</p>
         )}
       </Cut>
+
+      <UpdateSection api={api} />
 
       <Cut id="checks" title="Проверки">
         <div className="stack gap16">
